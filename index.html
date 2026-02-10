@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weight Unit Converter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --border: #cbd5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .converter {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        p {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="converter">
+    <h1>Weight Unit Converter</h1>
+    <p>µg • mg • g • kg</p>
+
+    <div class="group">
+        <label>Enter Value</label>
+        <input type="number" id="value" placeholder="Enter weight">
+    </div>
+
+    <div class="row">
+        <div class="group">
+            <label>From Unit</label>
+            <select id="fromUnit">
+                <option value="ug">Micrograms (µg)</option>
+                <option value="mg">Milligrams (mg)</option>
+                <option value="g">Grams (g)</option>
+                <option value="kg">Kilograms (kg)</option>
+            </select>
+        </div>
+
+        <div class="group">
+            <label>To Unit</label>
+            <select id="toUnit">
+                <option value="ug">Micrograms (µg)</option>
+                <option value="mg">Milligrams (mg)</option>
+                <option value="g">Grams (g)</option>
+                <option value="kg">Kilograms (kg)</option>
+            </select>
+        </div>
+    </div>
+
+    <button onclick="convertWeight()">Convert</button>
+
+    <div id="result" class="result">Result will appear here</div>
+    <div id="error" class="error"></div>
+
+    <footer>Professional Single-File Converter</footer>
+</div>
+
+<script>
+    function convertWeight() {
+        const value = parseFloat(document.getElementById("value").value);
+        const from = document.getElementById("fromUnit").value;
+        const to = document.getElementById("toUnit").value;
+        const resultBox = document.getElementById("result");
+        const errorBox = document.getElementById("error");
+
+        errorBox.textContent = "";
+
+        if (isNaN(value) || value < 0) {
+            errorBox.textContent = "Please enter a valid positive number.";
+            resultBox.textContent = "Result will appear here";
+            return;
+        }
+
+        // Convert to grams first (standard base)
+        let grams;
+        switch (from) {
+            case "ug": grams = value / 1_000_000; break;
+            case "mg": grams = value / 1_000; break;
+            case "g": grams = value; break;
+            case "kg": grams = value * 1_000; break;
+        }
+
+        // Convert grams to target unit
+        let result;
+        switch (to) {
+            case "ug": result = grams * 1_000_000; break;
+            case "mg": result = grams * 1_000; break;
+            case "g": result = grams; break;
+            case "kg": result = grams / 1_000; break;
+        }
+
+        resultBox.textContent = `${result.toLocaleString()} ${to}`;
+    }
+</script>
+
+</body>
+</html>
